@@ -1,0 +1,28 @@
+<template>
+  <div class="p"><image class="i" src="/common/{{k}}.png"></image><text class="d">{{d}}</text><text class="r">{{r}}</text><text class="e">{{e}}</text></div>
+</template>
+<script>
+import interconnect from '@system.interconnect'
+import vibrator from '@system.vibrator'
+import brightness from '@system.brightness'
+export default {
+  private: { k: 's', d: '--', r: 'Chờ điện thoại', e: '' },
+  onInit() {
+    brightness.setKeepScreenOn({ keepScreenOn: true })
+    this.conn = interconnect.instance()
+    this.conn.onmessage = m => {
+      let x = m.data
+      if (typeof x === 'string') x = JSON.parse(x)
+      this.k = x.k; this.d = x.d; this.r = x.r; this.e = x.e
+      if (x.v) vibrator.vibrate({ mode: 'long' })
+    }
+  }
+}
+</script>
+<style>
+.p{width:100%;height:100%;flex-direction:column;justify-content:center;align-items:center;background-color:#000}
+.i{width:120px;height:120px;background-color:#0b57d0;border-radius:30px}
+.d{font-size:44px;font-weight:bold;color:#fff;margin-top:20px;lines:1}
+.r{font-size:24px;color:#e8eaed;text-align:center;width:170px;lines:3}
+.e{font-size:20px;color:#81c995;margin-top:16px}
+</style>

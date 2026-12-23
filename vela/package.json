@@ -1,0 +1,1 @@
+{"name": "bandnav", "version": "1.0.0", "scripts": {"build": "aiot build"}, "devDependencies": {"aiot-toolkit": "2.0.4"}}

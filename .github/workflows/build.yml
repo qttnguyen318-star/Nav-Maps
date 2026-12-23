@@ -1,0 +1,26 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: 17}
+      - uses: gradle/actions/setup-gradle@v4
+        with: {gradle-version: "8.7"}
+      - run: cd vela && npm install && npm run build
+      - run: |
+          A=android/app/src/main/assets
+          cp vela/dist/*.rpk $A/band.rpk
+          npm pack leaflet@1.9.4 && tar xzf leaflet-1.9.4.tgz
+          cp package/dist/leaflet.js package/dist/leaflet.css $A/
+      - run: cd android && gradle assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: loire
+          path: |
+            android/app/build/outputs/apk/debug/*.apk
+            vela/dist/*.rpk

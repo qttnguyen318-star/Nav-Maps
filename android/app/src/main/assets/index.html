@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="leaflet.css"><script src="leaflet.js"></script>
+<style>body{margin:0;font:16px Roboto,sans-serif}#m{position:fixed;inset:0}.c{position:fixed;left:8px;right:8px;z-index:999;background:#fff;border-radius:18px;padding:12px;box-shadow:0 2px 12px #0004}
+#top{top:8px}#nav{top:8px;background:#0b57d0;color:#fff;display:none;align-items:center;gap:12px}#nav img{width:64px}#d{font-size:32px;font-weight:700}
+input{width:100%;box-sizing:border-box;border:1px solid #dadce0;border-radius:24px;padding:12px;font-size:16px}#list div{padding:12px 4px;border-bottom:1px solid #eee}
+#bot{bottom:8px}button{border:0;border-radius:24px;padding:11px 14px;margin:3px;background:#e8f0fe;color:#0b57d0;font-weight:600}#go{background:#0b57d0;color:#fff}</style>
+<div id="m"></div><div id="top" class="c"><input id="q" placeholder="Tìm địa điểm hoặc dán lat,lng"><div id="list"></div></div>
+<div id="nav" class="c"><img id="a"><div><div id="d"></div><div id="r"></div></div></div>
+<div id="bot" class="c"><div id="info">Đang chờ GPS</div><button id="go">Bắt đầu</button><button id="stop">Dừng</button><button id="demo">Chạy thử</button>
+<button id="veh">Xe máy</button><label><input type="checkbox" id="av" style="width:auto">Tránh cao tốc, phí, phà</label><br><button onclick="N.install()">Cài lên đồng hồ</button><button id="mac">Địa chỉ đồng hồ</button></div>
+<script src="app.js"></script>

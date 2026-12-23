@@ -1,0 +1,1 @@
+{"package": "vn.bandnav.band", "name": "Lối Rẽ", "versionName": "1.0", "versionCode": 1, "icon": "/common/logo.png", "minPlatformVersion": 1000, "features": [{"name": "system.interconnect"}, {"name": "system.vibrator"}, {"name": "system.brightness"}], "config": {"designWidth": 192}, "router": {"entry": "pages/index", "pages": {"pages/index": {"component": "index"}}}}
